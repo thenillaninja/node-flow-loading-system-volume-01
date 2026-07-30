@@ -8,6 +8,8 @@ const nodes = nodeOrder.map((name) =>
 const progressValue = document.querySelector(".progress-value");
 const statusMessage = document.querySelector(".status-message");
 const heading = document.querySelector("h1");
+const replayButton = document.querySelector(".replay-button");
+const completeButton = document.querySelector(".complete-button");
 
 const steps = [
   { name: "Input", message: "Receiving workflow input..." },
@@ -161,4 +163,12 @@ function startWorkflow() {
 
 alignTurnConnector();
 window.addEventListener("resize", alignTurnConnector);
+replayButton.addEventListener("click", startWorkflow);
+
+completeButton.addEventListener("click", () => {
+  clearInterval(timer);
+  currentStep = steps.length - 1;
+  renderStep(currentStep);
+});
+
 startWorkflow();

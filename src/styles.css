@@ -97,6 +97,54 @@ h1 {
   font-size: 1.15rem;
 }
 
+.loader-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.control-button {
+  appearance: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(89, 222, 247, 0.2);
+  border-radius: 10px;
+  background: rgba(10, 19, 25, 0.9);
+  color: #9fb7c4;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.control-button:hover {
+  border-color: rgba(89, 222, 247, 0.54);
+  color: #e2fbff;
+  background: rgba(16, 31, 40, 0.96);
+}
+
+.control-button:active {
+  transform: translateY(1px);
+}
+
+.control-button:focus-visible {
+  outline: 2px solid #59def7;
+  outline-offset: 3px;
+}
+
+.complete-button {
+  border-color: rgba(91, 229, 190, 0.26);
+  color: #a8e8d5;
+}
+
 .node-stage {
   min-height: 430px;
   display: grid;
@@ -331,7 +379,55 @@ h1 {
     margin: 16px;
   }
 
-  .node-stage {
+  .loader-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.control-button {
+  appearance: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(89, 222, 247, 0.2);
+  border-radius: 10px;
+  background: rgba(10, 19, 25, 0.9);
+  color: #9fb7c4;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.control-button:hover {
+  border-color: rgba(89, 222, 247, 0.54);
+  color: #e2fbff;
+  background: rgba(16, 31, 40, 0.96);
+}
+
+.control-button:active {
+  transform: translateY(1px);
+}
+
+.control-button:focus-visible {
+  outline: 2px solid #59def7;
+  outline-offset: 3px;
+}
+
+.complete-button {
+  border-color: rgba(91, 229, 190, 0.26);
+  color: #a8e8d5;
+}
+
+.node-stage {
     grid-template-columns: 1fr;
     gap: 26px;
     padding: 26px 28px 42px;
