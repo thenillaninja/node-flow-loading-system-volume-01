@@ -39,14 +39,7 @@ body::before {
   width: min(1180px, 100%);
   min-height: 680px;
   position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(112, 213, 238, 0.16);
-  border-radius: 28px;
-  background:
-    linear-gradient(180deg, rgba(15, 23, 31, 0.94), rgba(7, 11, 16, 0.98));
-  box-shadow:
-    0 32px 90px rgba(0, 0, 0, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  overflow: visible;
 }
 
 .status-panel {
@@ -221,6 +214,88 @@ h1 {
   font-family: system-ui, sans-serif;
   font-size: 0.7rem;
   font-weight: 900;
+}
+
+.signal-packet {
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  border: 2px solid #c9fbff;
+  border-radius: 50%;
+  background: #50e4ff;
+  box-shadow:
+    0 0 10px rgba(80, 228, 255, 0.95),
+    0 0 24px rgba(80, 228, 255, 0.58);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.node.signal-active .signal-packet {
+  opacity: 1;
+}
+
+.link-right.signal-active .signal-packet {
+  animation: signal-right 0.8s ease-in-out forwards;
+}
+
+.link-left.signal-active .signal-packet {
+  left: 100%;
+  animation: signal-left 0.8s ease-in-out forwards;
+}
+
+.link-turn.signal-active .signal-packet {
+  top: 0;
+  left: 0;
+  animation: none;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes signal-right {
+  from {
+    left: 0;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes signal-left {
+  from {
+    left: 100%;
+  }
+
+  to {
+    left: 0;
+  }
+}
+
+@keyframes signal-turn {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
+
+  35% {
+    top: 0;
+    left: 100%;
+  }
+
+  65% {
+    top: 100%;
+    left: 100%;
+  }
+
+  100% {
+    top: 100%;
+    left: 0;
+  }
 }
 
 .node.active {
