@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Node Flow Loading System</title>
+  <link rel="stylesheet" href="../src/styles.css">
+</head>
+<body>
+  <main class="loader-shell">
+    <section class="workspace" aria-label="Node flow loading sequence">
+      <header class="status-panel">
+        <p class="eyebrow">Node Flow Loading System</p>
+        <h1>Initializing workflow</h1>
+        <p class="status-message" aria-live="polite">
+          Preparing input node...
+        </p>
+
+        <div
+          class="progress-row"
+          role="progressbar"
+          aria-label="Workflow progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <span class="progress-label">System progress</span>
+          <span class="progress-value">0%</span>
+        </div>
+
+        <div class="loader-controls" aria-label="Loading controls">
+          <button class="control-button replay-button" type="button">
+            Replay
+          </button>
+          <button class="control-button complete-button" type="button">
+            Complete now
+          </button>
+        </div>
+      </header>
+
+      <div class="node-stage">
+        <div class="node active link-right">Input<span class="node-link" aria-hidden="true"><span class="signal-packet"></span></span></div>
+        <div class="node link-right">Parse<span class="node-link" aria-hidden="true"><span class="signal-packet"></span></span></div>
+        <div class="node link-turn">Process<span class="node-link" aria-hidden="true"><span class="signal-packet"></span></span></div>
+        <div class="node">Complete</div>
+        <div class="node link-left">Render<span class="node-link" aria-hidden="true"><span class="signal-packet"></span></span></div>
+        <div class="node link-left">Validate<span class="node-link" aria-hidden="true"><span class="signal-packet"></span></span></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../src/script.js"></script>
+</body>
+</html>
