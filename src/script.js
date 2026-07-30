@@ -11,6 +11,7 @@ const statusMessage = document.querySelector(".status-message");
 const heading = document.querySelector("h1");
 const replayButton = document.querySelector(".replay-button");
 const completeButton = document.querySelector(".complete-button");
+const siteReplayButton = document.querySelector(".site-replay-button");
 
 const steps = [
   { name: "Input", message: "Receiving workflow input..." },
@@ -150,6 +151,12 @@ function advanceWorkflow() {
 
   if (currentStep >= steps.length - 1) {
     clearInterval(timer);
+
+    window.setTimeout(() => {
+      document.body.classList.add("site-revealed");
+      document.querySelector(".site-content").setAttribute("aria-hidden", "false");
+    }, 900);
+
     return;
   }
 
@@ -158,6 +165,8 @@ function advanceWorkflow() {
 
 function startWorkflow() {
   clearInterval(timer);
+  document.body.classList.remove("site-revealed");
+  document.querySelector(".site-content").setAttribute("aria-hidden", "true");
   currentStep = 0;
   advanceWorkflow();
   timer = setInterval(advanceWorkflow, 1200);
@@ -166,11 +175,17 @@ function startWorkflow() {
 alignTurnConnector();
 window.addEventListener("resize", alignTurnConnector);
 replayButton.addEventListener("click", startWorkflow);
+siteReplayButton.addEventListener("click", startWorkflow);
 
 completeButton.addEventListener("click", () => {
   clearInterval(timer);
   currentStep = steps.length - 1;
   renderStep(currentStep);
+
+  window.setTimeout(() => {
+    document.body.classList.add("site-revealed");
+    document.querySelector(".site-content").setAttribute("aria-hidden", "false");
+  }, 500);
 });
 
 startWorkflow();
