@@ -153,8 +153,10 @@ function advanceWorkflow() {
     clearInterval(timer);
 
     window.setTimeout(() => {
+      const siteContent = document.querySelector(".site-content");
+      siteContent.scrollTop = 0;
       document.body.classList.add("site-revealed");
-      document.querySelector(".site-content").setAttribute("aria-hidden", "false");
+      siteContent.setAttribute("aria-hidden", "false");
     }, 900);
 
     return;
