@@ -6,6 +6,7 @@ const nodes = nodeOrder.map((name) =>
   )
 );
 const progressValue = document.querySelector(".progress-value");
+const progressBar = document.querySelector(".progress-row");
 const statusMessage = document.querySelector(".status-message");
 const heading = document.querySelector("h1");
 const replayButton = document.querySelector(".replay-button");
@@ -137,6 +138,7 @@ function renderStep(index) {
   const progress = Math.round((index / (steps.length - 1)) * 100);
 
   progressValue.textContent = `${progress}%`;
+  progressBar.setAttribute("aria-valuenow", progress);
   statusMessage.textContent = steps[index].message;
   heading.textContent = index === steps.length - 1
     ? "System ready"
